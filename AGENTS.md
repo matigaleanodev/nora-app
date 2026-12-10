@@ -24,6 +24,12 @@ Si existe un workspace con AGENTS.md en los directorios padre, leerlo explícita
 - Los tests con @ng-native/testing no prueban ejecución en teléfono, teclado o compartir.
 - Al cambiar @ng-native, revisar documentación oficial vigente y actualizar sus paquetes conjuntamente.
 
+## Ramas y checks
+
+- `dev` es la rama de trabajo: `feat/*` y `fix/*` salen de `dev`; `release/X.Y.Z` va a `main`.
+- `dev` y `main` se actualizan por PR con merge commit y los checks `verify` y `branch-policy`. Sin push directo, force-push ni borrado.
+- Los PR no publican. El APK se genera aparte (ver README).
+
 ## Restricciones
 
 - La app funciona sin cuenta, backend ni anuncios; no introducir dependencia de nora-api en uso offline.
@@ -31,3 +37,9 @@ Si existe un workspace con AGENTS.md en los directorios padre, leerlo explícita
 - Native CSS es un subconjunto: revisar advertencias y evitar preflight del navegador.
 - Conservar fuentes, logos y recursos offline para PDF.
 - Las integraciones de calendario, biometría o sincronización requieren definir su alcance específico.
+
+## Releases
+
+- En `release/X.Y.Z`: `npm version X.Y.Z --no-git-tag-version --allow-same-version`, la misma versión en `app.json` (y subir `android.versionCode` si se distribuye), notas en la sección `## X.Y.Z` de `CHANGELOG.md` y `node scripts/release.mjs check release/X.Y.Z`.
+- `release.yml` valida el commit integrado en `main` y publica el tag y la GitHub Release. No mueve tags ni duplica; `0.0.0` no se publica.
+- `sync-dev.yml` abre `fix/sync-main-<sha>` hacia `dev` con auto-merge. Requiere el secret `DEV_SYNC_PAT`; sin él falla e indica cómo abrir el PR a mano.
