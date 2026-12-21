@@ -39,15 +39,10 @@ Las pestañas inferiores son Clientes, Inicio y Presupuestos; las demás opcione
 
 Angular 22 con componentes standalone y signals, renderizado como vistas nativas por Angular Native 0.22.2 mediante Fabric sobre Expo SDK 57 y React Native 0.86 (New Architecture). No usa Ionic, WebView ni DOM. Tailwind CSS 4 se integra con `@ng-native/tailwind` 0.22.2: `metro.config.js` compila `src/styles.css` y `src/main.ts` registra los estilos generados como estilos globales nativos. Native CSS es un subconjunto, por lo que no se usa el preflight del navegador. Las versiones resueltas están en `package-lock.json`; todos los paquetes `@ng-native/*` se actualizan juntos.
 
-```mermaid
-flowchart LR
-  UI["Componentes<br/>presentan estado"] --> Pages["Servicios de página<br/>coordinan flujos con signals"]
-  Pages --> Domain["Servicios de dominio<br/>validan y persisten"]
-  Domain --> SQLite[("expo-sqlite<br/>claves JSON versionadas")]
-  Domain --> PDF["pdf-lib + fontkit<br/>Noto Sans offline"]
-  PDF --> Share["expo-sharing<br/>hoja de Android"]
-  Domain --> Notify["expo-notifications<br/>avisos locales"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/nora.es-dark.svg">
+  <img src="docs/architecture/nora.es-light.svg" alt="Arquitectura de Nora: interfaz, servicios de página y de dominio en el teléfono, con SQLite, motor PDF, avisos locales, copia de seguridad, hoja de compartir y apps del teléfono" width="100%">
+</picture>
 
 Las operaciones de lectura-modificación-escritura se serializan dentro de la app. Los ID son UUID v4 (`expo-crypto`) y no hay servidor push. Las claves de almacenamiento, los contratos del dominio y los límites están en la [referencia técnica](docs/technical-reference.es.md).
 
