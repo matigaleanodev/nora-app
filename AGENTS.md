@@ -28,7 +28,7 @@ Si existe un workspace con AGENTS.md en los directorios padre, leerlo explícita
 
 - `dev` es la rama de trabajo: `feat/*` y `fix/*` salen de `dev`; `release/X.Y.Z` va a `main`.
 - `dev` y `main` se actualizan por PR con merge commit y los checks `verify` y `branch-policy`. Sin push directo, force-push ni borrado.
-- Los PR no publican. El APK se genera aparte (ver README).
+- Los PR no publican. El APK se genera aparte (ver `docs/android-apk.es.md`).
 
 ## Restricciones
 
