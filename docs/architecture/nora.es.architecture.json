@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Nora en el teléfono",
+    "locale": "es",
+    "output": "docs/architecture/nora.es.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/matigaleanodev/nora-app",
+      "provider": "github",
+      "revision": "b9f7e0fdb469aa37b654c8f8b7b0c01391f07087"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "Interfaz",
+      "sublabel": "Vistas Angular Native",
+      "sources": [
+        {
+          "path": "src/app/app.ts",
+          "line": 210
+        }
+      ]
+    },
+    {
+      "id": "page",
+      "type": "backend",
+      "label": "Servicios de página",
+      "sublabel": "Coordinan flujos",
+      "sources": [
+        {
+          "path": "src/app/estimates/services/estimates-page.service.ts",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "id": "domain",
+      "type": "backend",
+      "label": "Servicios de dominio",
+      "sublabel": "Validan y persisten",
+      "sources": [
+        {
+          "path": "src/app/estimates/services/estimates.service.ts",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "SQLite",
+      "sublabel": "Claves JSON versionadas",
+      "sources": [
+        {
+          "path": "src/app/core/storage/local-storage.service.ts",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "pdf",
+      "type": "backend",
+      "label": "Motor PDF",
+      "sublabel": "pdf-lib, Noto Sans",
+      "sources": [
+        {
+          "path": "src/app/estimates/services/estimate-pdf.service.ts",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "type": "external",
+      "label": "Hoja de compartir",
+      "sublabel": "Android"
+    },
+    {
+      "id": "notif",
+      "type": "external",
+      "label": "Avisos locales",
+      "sublabel": "expo-notifications",
+      "sources": [
+        {
+          "path": "src/app/agenda/services/visit-reminders.service.ts",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "type": "external",
+      "label": "Copia de seguridad",
+      "sublabel": "Un archivo JSON",
+      "sources": [
+        {
+          "path": "src/app/backup/services/backup.service.ts",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "type": "external",
+      "label": "Apps del teléfono",
+      "sublabel": "Llamada, WhatsApp, mail, mapas",
+      "sources": [
+        {
+          "path": "src/app/customers/services/contact-actions.service.ts",
+          "line": 5
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Teléfono Android, sin conexión",
+      "wraps": ["ui", "page", "domain", "db", "pdf", "notif"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "act",
+      "from": "ui",
+      "to": "page",
+      "label": "Acciones",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cmd",
+      "from": "page",
+      "to": "domain",
+      "label": "Guardar y leer",
+      "variant": "emphasis"
+    },
+    {
+      "id": "write",
+      "from": "domain",
+      "to": "db",
+      "label": "Escrituras serializadas",
+      "variant": "emphasis"
+    },
+    {
+      "id": "pdfin",
+      "from": "domain",
+      "to": "pdf",
+      "label": "Presupuesto y perfil"
+    },
+    {
+      "id": "share",
+      "from": "pdf",
+      "to": "share",
+      "label": "Compartir PDF"
+    },
+    {
+      "id": "rem",
+      "from": "domain",
+      "to": "notif",
+      "label": "Programar visita"
+    },
+    {
+      "id": "tap",
+      "from": "notif",
+      "to": "ui",
+      "label": "Tocar abre la visita",
+      "variant": "dashed"
+    },
+    {
+      "id": "bk",
+      "from": "domain",
+      "to": "backup",
+      "label": "Exportar o restaurar",
+      "variant": "dashed"
+    },
+    {
+      "id": "ph",
+      "from": "page",
+      "to": "phone",
+      "label": "Acciones de contacto",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Sin cuenta ni servidor",
+      "items": [
+        "Los datos quedan en SQLite en el teléfono; no hay backend ni servidor push.",
+        "Compartir un PDF no cambia el estado del presupuesto."
+      ]
+    }
+  ]
+}

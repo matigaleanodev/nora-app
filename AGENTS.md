@@ -23,6 +23,7 @@ Si existe un workspace con AGENTS.md en los directorios padre, leerlo explícita
 - npm run format:check comprueba estilo.
 - Los tests con @ng-native/testing no prueban ejecución en teléfono, teclado o compartir.
 - Al cambiar @ng-native, revisar documentación oficial vigente y actualizar sus paquetes conjuntamente.
+- El diagrama de arquitectura se edita en `docs/architecture/*.architecture.json` y se regenera con Archify: `archify export-svg architecture <json> <stem> --theme both --repo-root .`.
 
 ## Ramas y checks
 
