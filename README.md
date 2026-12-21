@@ -39,10 +39,14 @@ Bottom tabs are Customers, Home and Estimates; the remaining options live in the
 
 Angular 22 with standalone components and signals, rendered as native views by Angular Native 0.22.2 through Fabric on Expo SDK 57 and React Native 0.86 (New Architecture). It uses no Ionic, WebView or DOM. Tailwind CSS 4 is integrated through `@ng-native/tailwind` 0.22.2: `metro.config.js` compiles `src/styles.css` and `src/main.ts` registers the generated styles as global native styles. Native CSS is a subset, so browser preflight is not used. Resolved versions live in `package-lock.json`; all `@ng-native/*` packages are updated together.
 
+<a href="https://matiasgaleano.dev/architecture/nora/en">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/nora-dark.svg">
   <img src="docs/architecture/nora-light.svg" alt="Nora architecture: app UI, page services and domain services on the phone, with SQLite, the PDF engine, local reminders, backup file, share sheet and phone apps" width="100%">
 </picture>
+</a>
+
+<sub><a href="https://matiasgaleano.dev/architecture/nora/en">Open the interactive diagram</a></sub>
 
 Read-modify-write operations are serialized inside the app. IDs are UUID v4 (`expo-crypto`), and there is no push server. Storage keys, domain contracts and limits are in the [technical reference](docs/technical-reference.md).
 
