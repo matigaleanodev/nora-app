@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Nora on the phone",
+    "locale": "en",
+    "output": "docs/architecture/nora.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/matigaleanodev/nora-app",
+      "provider": "github",
+      "revision": "b9f7e0fdb469aa37b654c8f8b7b0c01391f07087"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "App UI",
+      "sublabel": "Angular Native views",
+      "sources": [
+        {
+          "path": "src/app/app.ts",
+          "line": 210
+        }
+      ]
+    },
+    {
+      "id": "page",
+      "type": "backend",
+      "label": "Page services",
+      "sublabel": "Coordinate flows",
+      "sources": [
+        {
+          "path": "src/app/estimates/services/estimates-page.service.ts",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "id": "domain",
+      "type": "backend",
+      "label": "Domain services",
+      "sublabel": "Validate and persist",
+      "sources": [
+        {
+          "path": "src/app/estimates/services/estimates.service.ts",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "SQLite",
+      "sublabel": "Versioned JSON keys",
+      "sources": [
+        {
+          "path": "src/app/core/storage/local-storage.service.ts",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "pdf",
+      "type": "backend",
+      "label": "PDF engine",
+      "sublabel": "pdf-lib, Noto Sans",
+      "sources": [
+        {
+          "path": "src/app/estimates/services/estimate-pdf.service.ts",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "type": "external",
+      "label": "Share sheet",
+      "sublabel": "Android"
+    },
+    {
+      "id": "notif",
+      "type": "external",
+      "label": "Local reminders",
+      "sublabel": "expo-notifications",
+      "sources": [
+        {
+          "path": "src/app/agenda/services/visit-reminders.service.ts",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "type": "external",
+      "label": "Backup file",
+      "sublabel": "Single JSON",
+      "sources": [
+        {
+          "path": "src/app/backup/services/backup.service.ts",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "type": "external",
+      "label": "Phone apps",
+      "sublabel": "Call, WhatsApp, mail, maps",
+      "sources": [
+        {
+          "path": "src/app/customers/services/contact-actions.service.ts",
+          "line": 5
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Android phone, offline",
+      "wraps": ["ui", "page", "domain", "db", "pdf", "notif"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "act",
+      "from": "ui",
+      "to": "page",
+      "label": "User actions",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cmd",
+      "from": "page",
+      "to": "domain",
+      "label": "Save and load",
+      "variant": "emphasis"
+    },
+    {
+      "id": "write",
+      "from": "domain",
+      "to": "db",
+      "label": "Serialized writes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "pdfin",
+      "from": "domain",
+      "to": "pdf",
+      "label": "Estimate and profile"
+    },
+    {
+      "id": "share",
+      "from": "pdf",
+      "to": "share",
+      "label": "Share PDF"
+    },
+    {
+      "id": "rem",
+      "from": "domain",
+      "to": "notif",
+      "label": "Schedule visit"
+    },
+    {
+      "id": "tap",
+      "from": "notif",
+      "to": "ui",
+      "label": "Tap opens visit",
+      "variant": "dashed"
+    },
+    {
+      "id": "bk",
+      "from": "domain",
+      "to": "backup",
+      "label": "Export or restore",
+      "variant": "dashed"
+    },
+    {
+      "id": "ph",
+      "from": "page",
+      "to": "phone",
+      "label": "Contact actions",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "No account or server",
+      "items": [
+        "Data stays in SQLite on the phone; there is no backend or push server.",
+        "Sharing a PDF does not change the estimate status."
+      ]
+    }
+  ]
+}
